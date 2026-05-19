@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ username }} - Profile | GradeIn</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background: #f3f2ef; }
+        .container { max-width: 800px; margin: auto; }
+        .header { background: #0a66c2; color: white; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; border-radius: 4px; }
+        .header h1 { margin: 0; font-size: 1.5em; }
+        .header a { color: white; text-decoration: none; margin-left: 10px; }
+        .card { background: white; border-radius: 8px; padding: 15px; margin: 15px 0; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .profile-header { display: flex; align-items: center; }
+        .profile-header .avatar { width: 80px; height: 80px; border-radius: 50%; background: #0a66c2; color: white; display: flex; justify-content: center; align-items: center; font-size: 2em; margin-right: 20px; }
+        .profile-header h2 { margin: 0; }
+        .profile-header p { color: gray; margin: 5px 0; }
+        .skills { display: flex; flex-wrap: wrap; }
+        .skill { background: #e8f0fe; padding: 5px 10px; border-radius: 20px; margin: 5px; font-size: 0.9em; }
+        .btn { background: #0a66c2; color: white; padding: 8px 16px; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; }
+        .btn:hover { background: #004182; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>GradeIn</h1>
+            <div>
+                <a href="{{ url_for('index') }}">Home</a>
+                {% if session.username == username %}
+                    <a href="{{ url_for('logout') }}">Logout</a>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="profile-header">
+                <div class="avatar">{{ user.name[0] }}</div>
+                <div>
+                    <h2>{{ user.name }}</h2>
+                    <p>{{ user.major }} | GPA: {{ user.gpa }}</p>
+                </div>
+            </div>
+            {% if session.username and session.username != username %}
+                <a href="{{ url_for('connect', username=username) }}" class="btn">Connect</a>
+            {% endif %}
+        </div>
+
+        <div class="card">
+            <h3>Completed Courses</h3>
+            {% if user.courses %}
+                <ul>
+                {% for course in user.courses %}
+                    <li>{{ course.code }}: {{ course.title }} - Grade: {{ course.grade }}</li>
+                {% endfor %}
+                </ul>
+            {% else %}
+                <p>No courses yet.</p>
+            {% endif %}
+        </div>
+
+        <div class="card">
+            <h3>Skills</h3>
+            <div class="skills">
+                {% for skill in skills %}
+                    <span class="skill">{{ skill }}</span>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Connections ({{ user.connections|length }})</h3>
+            <ul>
+                {% for conn in user.connections %}
+                    <li><a href="{{ url_for('profile', username=conn) }}">{{ conn }}</a></li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

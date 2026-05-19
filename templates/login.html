@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GradeIn - Login</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f3f2ef; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .login-card { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); text-align: center; }
+        .login-card h1 { color: #0a66c2; }
+        .login-card input[type="text"] { padding: 10px; width: 200px; border: 1px solid #ccc; border-radius: 4px; }
+        .login-card input[type="submit"] { padding: 10px 20px; background: #0a66c2; color: white; border: none; border-radius: 4px; cursor: pointer; margin-top: 10px; }
+        .login-card a { color: #0a66c2; }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <h1>GradeIn</h1>
+        <p>Enter your username to sign in (or create a new account)</p>
+        <form method="POST">
+            <input type="text" name="username" placeholder="Username" required>
+            <br>
+            <input type="submit" value="Sign In">
+        </form>
+        <p><a href="{{ url_for('index') }}">Back to home</a></p>
+    </div>
+</body>
+</html>
